@@ -25,7 +25,7 @@ def run_training(train_csv_path, test_csv_path, train_video_dir,
                  test_video_dir, model_name, best_model_path, *,
                  clip_len: int = 16, temporal_stride: int = 2,
                  num_epochs: int = 15, train_batch_size: int = 4,
-                 eval_clip_batch_size: int = 4):
+                 eval_clip_batch_size: int = 4, num_workers: int = 2):
     set_seed(SEED)
     (
         train_loader,
@@ -40,6 +40,7 @@ def run_training(train_csv_path, test_csv_path, train_video_dir,
         clip_len=clip_len,
         temporal_stride=temporal_stride,
         train_batch_size=train_batch_size,
+        num_workers=num_workers,
     )
 
     print("Classes:", class_to_idx)
