@@ -1,6 +1,7 @@
-from config import CROP_SIZE, NUM_TEST_CLIPS
 import torch
 from tqdm import tqdm
+
+from config import CROP_SIZE, NUM_TEST_CLIPS
 
 @torch.no_grad()
 def evaluate(
