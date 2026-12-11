@@ -14,6 +14,7 @@ def evaluate(
     total_correct = 0
     total_videos = 0
 
+    # I have no idea what's the usage for this. (Abdi)
     inference_start = torch.cuda.Event(
         enable_timing=True
     ) if device.type == "cuda" else None
