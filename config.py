@@ -5,7 +5,6 @@ NUM_CLASSES = 5
 VAL_RATIO = 0.15
 
 # Video sampling
-TEMPORAL_STRIDE = 2
 NUM_TEST_CLIPS = 10
 
 # Spatial processing
