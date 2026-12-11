@@ -4,11 +4,11 @@ from annotation import load_annotations
 from config import NUM_TEST_CLIPS, TRAIN_EXCLUDED_FILENAME_LIST
 from dataset import UCF101Dataset
 
-BATCH_SIZE = 4
 NUM_WORKERS = 4
 
 def create_dataloaders(train_csv_path, test_csv_path, train_video_dir,
-                       test_video_dir, clip_len: int, temporal_stride: int):
+                       test_video_dir, clip_len: int, temporal_stride: int,
+                       train_batch_size: int):
     train_df, val_df, test_df, class_to_idx = (
         load_annotations(train_csv_path, test_csv_path)
     )
@@ -43,7 +43,7 @@ def create_dataloaders(train_csv_path, test_csv_path, train_video_dir,
 
     train_loader = DataLoader(
         train_dataset,
-        batch_size=BATCH_SIZE,
+        batch_size=train_batch_size,
         shuffle=True,
         num_workers=NUM_WORKERS,
         pin_memory=True,

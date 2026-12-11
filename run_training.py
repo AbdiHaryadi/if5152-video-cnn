@@ -15,9 +15,6 @@ LEARNING_RATE = 0.001
 MOMENTUM = 0.9
 WEIGHT_DECAY = 1e-4
 
-# Evaluation
-EVAL_CLIP_BATCH_SIZE = 4
-
 def set_seed(seed):
     random.seed(seed)
     np.random.seed(seed)
@@ -27,7 +24,8 @@ def set_seed(seed):
 def run_training(train_csv_path, test_csv_path, train_video_dir,
                  test_video_dir, model_name, best_model_path, *,
                  clip_len: int = 16, temporal_stride: int = 2,
-                 num_epochs: int = 15):
+                 num_epochs: int = 15, train_batch_size: int = 4,
+                 eval_clip_batch_size: int = 4):
     set_seed(SEED)
     (
         train_loader,
@@ -41,6 +39,7 @@ def run_training(train_csv_path, test_csv_path, train_video_dir,
         test_video_dir,
         clip_len=clip_len,
         temporal_stride=temporal_stride,
+        train_batch_size=train_batch_size,
     )
 
     print("Classes:", class_to_idx)
@@ -89,7 +88,7 @@ def run_training(train_csv_path, test_csv_path, train_video_dir,
             model,
             val_loader,
             torch.device(DEVICE),
-            EVAL_CLIP_BATCH_SIZE
+            eval_clip_batch_size
         )
 
         scheduler.step()
@@ -138,7 +137,7 @@ def run_training(train_csv_path, test_csv_path, train_video_dir,
         model,
         test_loader,
         torch.device(DEVICE),
-        EVAL_CLIP_BATCH_SIZE
+        eval_clip_batch_size
     )
 
     print(
