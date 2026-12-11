@@ -1,13 +1,14 @@
 from torch.utils.data import DataLoader
 
 from annotation import load_annotations
-from config import CLIP_LEN, NUM_TEST_CLIPS, TEMPORAL_STRIDE, TRAIN_EXCLUDED_FILENAME_LIST
+from config import NUM_TEST_CLIPS, TEMPORAL_STRIDE, TRAIN_EXCLUDED_FILENAME_LIST
 from dataset import UCF101Dataset
 
 BATCH_SIZE = 4
 NUM_WORKERS = 4
 
-def create_dataloaders(train_csv_path, test_csv_path, train_video_dir, test_video_dir):
+def create_dataloaders(train_csv_path, test_csv_path, train_video_dir,
+                       test_video_dir, clip_len: int):
     train_df, val_df, test_df, class_to_idx = (
         load_annotations(train_csv_path, test_csv_path)
     )
@@ -16,7 +17,7 @@ def create_dataloaders(train_csv_path, test_csv_path, train_video_dir, test_vide
         train_df,
         video_dir=train_video_dir,
         training=True,
-        clip_len=CLIP_LEN,
+        clip_len=clip_len,
         temporal_stride=TEMPORAL_STRIDE,
         excluded_filenames=TRAIN_EXCLUDED_FILENAME_LIST,
     )
@@ -25,7 +26,7 @@ def create_dataloaders(train_csv_path, test_csv_path, train_video_dir, test_vide
         val_df,
         video_dir=train_video_dir,
         training=False,
-        clip_len=CLIP_LEN,
+        clip_len=clip_len,
         temporal_stride=TEMPORAL_STRIDE,
         num_test_clips=NUM_TEST_CLIPS,
         excluded_filenames=TRAIN_EXCLUDED_FILENAME_LIST,
@@ -35,7 +36,7 @@ def create_dataloaders(train_csv_path, test_csv_path, train_video_dir, test_vide
         test_df,
         video_dir=test_video_dir,
         training=False,
-        clip_len=CLIP_LEN,
+        clip_len=clip_len,
         temporal_stride=TEMPORAL_STRIDE,
         num_test_clips=NUM_TEST_CLIPS
     )

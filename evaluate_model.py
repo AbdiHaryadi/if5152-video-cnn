@@ -1,4 +1,4 @@
-from config import CLIP_LEN, CROP_SIZE, NUM_TEST_CLIPS
+from config import CROP_SIZE, NUM_TEST_CLIPS
 import torch
 from tqdm import tqdm
 
@@ -112,13 +112,13 @@ def evaluate(
 from fvcore.nn import FlopCountAnalysis
 
 
-def calculate_gflops(model, device):
+def calculate_gflops(model, device, clip_len: int):
     model.eval()
 
     dummy_input = torch.randn(
         1,
         3,
-        CLIP_LEN,
+        clip_len,
         CROP_SIZE[0],
         CROP_SIZE[1],
         device=device

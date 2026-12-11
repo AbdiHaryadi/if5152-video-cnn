@@ -28,7 +28,7 @@ def set_seed(seed):
 
 def run_training(train_csv_path, test_csv_path, train_video_dir,
                  test_video_dir, model_name, best_model_path, *,
-                 num_epochs=15):
+                 clip_len: int = 16, num_epochs: int = 15):
     set_seed(SEED)
     (
         train_loader,
@@ -39,7 +39,8 @@ def run_training(train_csv_path, test_csv_path, train_video_dir,
         train_csv_path,
         test_csv_path,
         train_video_dir,
-        test_video_dir
+        test_video_dir,
+        clip_len=clip_len,
     )
 
     print("Classes:", class_to_idx)
