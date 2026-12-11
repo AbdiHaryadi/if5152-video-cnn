@@ -7,14 +7,14 @@ from dataset import UCF101Dataset
 BATCH_SIZE = 4
 NUM_WORKERS = 4
 
-def create_dataloaders():
+def create_dataloaders(train_csv_path, test_csv_path, train_video_dir, test_video_dir):
     train_df, val_df, test_df, class_to_idx = (
-        load_annotations()
+        load_annotations(train_csv_path, test_csv_path)
     )
 
     train_dataset = UCF101Dataset(
         train_df,
-        video_subdir="train",
+        video_dir=train_video_dir,
         training=True,
         clip_len=CLIP_LEN,
         temporal_stride=TEMPORAL_STRIDE,
@@ -23,7 +23,7 @@ def create_dataloaders():
 
     val_dataset = UCF101Dataset(
         val_df,
-        video_subdir="train",
+        video_dir=train_video_dir,
         training=False,
         clip_len=CLIP_LEN,
         temporal_stride=TEMPORAL_STRIDE,
@@ -33,7 +33,7 @@ def create_dataloaders():
 
     test_dataset = UCF101Dataset(
         test_df,
-        video_subdir="test",
+        video_dir=test_video_dir,
         training=False,
         clip_len=CLIP_LEN,
         temporal_stride=TEMPORAL_STRIDE,

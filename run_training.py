@@ -26,14 +26,21 @@ def set_seed(seed):
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
 
-def run_training(model_name, best_model_path, *, num_epochs=15):
+def run_training(train_csv_path, test_csv_path, train_video_dir,
+                 test_video_dir, model_name, best_model_path, *,
+                 num_epochs=15):
     set_seed(SEED)
     (
         train_loader,
         val_loader,
         test_loader,
         class_to_idx
-    ) = create_dataloaders()
+    ) = create_dataloaders(
+        train_csv_path,
+        test_csv_path,
+        train_video_dir,
+        test_video_dir
+    )
 
     print("Classes:", class_to_idx)
     print("Device:", DEVICE)
