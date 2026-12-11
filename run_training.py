@@ -1,7 +1,7 @@
 import random
 
 import numpy as np
-from config import NUM_CLASSES, SEED
+from config import DEVICE, NUM_CLASSES, SEED
 import torch
 from torch import nn, optim
 
@@ -9,8 +9,6 @@ from dataloader import create_dataloaders
 from model import create_model
 from evaluate_model import evaluate
 from train_model import train_one_epoch
-
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 # Training
 LEARNING_RATE = 0.001
