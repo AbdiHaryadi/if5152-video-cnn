@@ -1,0 +1,75 @@
+from torch.utils.data import DataLoader
+
+from annotation import load_annotations
+from config import CLIP_LEN, NUM_TEST_CLIPS, TEMPORAL_STRIDE, TRAIN_EXCLUDED_FILENAME_LIST
+from dataset import UCF101Dataset
+
+BATCH_SIZE = 4
+NUM_WORKERS = 4
+
+def create_dataloaders():
+    train_df, val_df, test_df, class_to_idx = (
+        load_annotations()
+    )
+
+    train_dataset = UCF101Dataset(
+        train_df,
+        video_subdir="train",
+        training=True,
+        clip_len=CLIP_LEN,
+        temporal_stride=TEMPORAL_STRIDE,
+        excluded_filenames=TRAIN_EXCLUDED_FILENAME_LIST,
+    )
+
+    val_dataset = UCF101Dataset(
+        val_df,
+        video_subdir="train",
+        training=False,
+        clip_len=CLIP_LEN,
+        temporal_stride=TEMPORAL_STRIDE,
+        num_test_clips=NUM_TEST_CLIPS,
+        excluded_filenames=TRAIN_EXCLUDED_FILENAME_LIST,
+    )
+
+    test_dataset = UCF101Dataset(
+        test_df,
+        video_subdir="test",
+        training=False,
+        clip_len=CLIP_LEN,
+        temporal_stride=TEMPORAL_STRIDE,
+        num_test_clips=NUM_TEST_CLIPS
+    )
+
+    train_loader = DataLoader(
+        train_dataset,
+        batch_size=BATCH_SIZE,
+        shuffle=True,
+        num_workers=NUM_WORKERS,
+        pin_memory=True,
+        persistent_workers=NUM_WORKERS > 0
+    )
+
+    val_loader = DataLoader(
+        val_dataset,
+        batch_size=1,
+        shuffle=False,
+        num_workers=NUM_WORKERS,
+        pin_memory=True,
+        persistent_workers=NUM_WORKERS > 0
+    )
+
+    test_loader = DataLoader(
+        test_dataset,
+        batch_size=1,
+        shuffle=False,
+        num_workers=NUM_WORKERS,
+        pin_memory=True,
+        persistent_workers=NUM_WORKERS > 0
+    )
+
+    return (
+        train_loader,
+        val_loader,
+        test_loader,
+        class_to_idx
+    )
